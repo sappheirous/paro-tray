@@ -8,7 +8,7 @@
 
 ![Карточка заряда и параметров мыши](docs/images/hover.png)
 
-## Быстрый старт
+### Быстрый старт
 
 1. Скачайте `paro-tray.exe` из раздела [Releases](https://github.com/sappheirous/paro-tray/releases/latest) и сохраните его в постоянной папке.
 2. Запустите файл. Нужна Windows 10 или 11 с .NET Framework 4.8 или новее. Установка и права администратора не требуются.

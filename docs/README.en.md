@@ -8,7 +8,7 @@
 
 ![Battery and profile details](images/hover.png)
 
-## Getting started
+### Getting started
 
 1. Download `paro-tray.exe` from [Releases](https://github.com/sappheirous/paro-tray/releases/latest) and keep it in a permanent folder.
 2. Run the file on Windows 10 or 11 with .NET Framework 4.8 or later. No installer or administrator privileges are required.
