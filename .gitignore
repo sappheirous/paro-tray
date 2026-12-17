@@ -1,0 +1,25 @@
+# Build and test output
+**/[Bb]in/
+**/[Oo]bj/
+TestResults/
+/artifacts/
+*.binlog
+*.trx
+*.pdb
+*.exe
+*.zip
+
+# Local editor settings
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+*.sln.iml
+
+# Local experiments and system files
+/work/
+Thumbs.db
+Desktop.ini
+.DS_Store
