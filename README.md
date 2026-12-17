@@ -1,6 +1,6 @@
 # Paro Tray
 
-[Русский](docs/README.ru.md) · [Download the latest release](https://github.com/sappheirous/paro-tray/releases/latest)
+[Русский](docs/README.ru.md) · [Download the latest release](https://github.com/sappheirous/paro-tray/releases/latest) · [User guide](docs/usage.md) · [Changelog](CHANGELOG.md)
 
 <img align="right" src="docs/images/menu.png" alt="Paro Tray settings for the active mouse profile" width="244">
 
@@ -29,7 +29,7 @@ The app communicates directly with the mouse over USB HID. It works offline. Cli
 
 Settings are written to the active profile. Wait for the new value to replace the ellipsis before making another change. If the menu shows **No signal**, wake the mouse and reopen the menu. A dim icon shows the last known reading.
 
-See the [user guide (in Russian)](docs/usage.md) for details on menu options and icon colors.
+See the [user guide](docs/usage.md) for details on menu options and icon colors.
 
 ## Compatibility
 
@@ -49,7 +49,7 @@ Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on 
 
 The script restores packages from NuGet, builds the .NET Framework 4.8 Windows Forms app, runs the offline NUnit tests and writes `paro-tray.exe` and `SHA256SUMS.txt` to `artifacts\`. Only the EXE is needed to run the app.
 
-The [solution](ParoTray.sln) includes the [app](src/ParoTray) and [NUnit tests](tests/ParoTray.Tests). For development and release instructions, see the [build guide (in Russian)](docs/build.md).
+The [solution](ParoTray.sln) includes the [app](src/ParoTray) and [NUnit tests](tests/ParoTray.Tests). For development and release instructions, see the [build guide](docs/build.md).
 
 ## License
 

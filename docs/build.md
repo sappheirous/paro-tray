@@ -1,35 +1,35 @@
-# Сборка и выпуск версии
+# Building and releasing Paro Tray
 
-[К описанию проекта](README.ru.md)
+[Русский](build.ru.md) · [Back to the README](../README.md)
 
-## Локальная сборка
+## Build on Windows
 
-На Windows установите [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). SDK нужен для компиляции. Сама программа работает на .NET Framework 4.8. Пакеты для тестов и, при необходимости, эталонные сборки .NET Framework загружаются из NuGet.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) to compile the project. The app itself runs on .NET Framework 4.8. The build downloads test dependencies and, if needed, .NET Framework reference assemblies from NuGet.
 
-В PowerShell откройте корень проекта и выполните
+Run the build script from the repository root in PowerShell.
 
 ```powershell
 .\build.cmd
 ```
 
-Скрипт находит SDK в PATH или в `%USERPROFILE%\.dotnet`, собирает [ParoTray.sln](../ParoTray.sln) в режиме Release и запускает тесты. После успешной проверки в `artifacts\` появятся два файла.
+The script finds the SDK on `PATH` or in `%USERPROFILE%\.dotnet`, builds [ParoTray.sln](../ParoTray.sln) in Release mode and runs the tests. If the tests pass, the script writes two files to `artifacts\`.
 
-| Файл | Назначение |
+| File | Purpose |
 | --- | --- |
-| `paro-tray.exe` | Готовое приложение с иконкой, манифестом и текстом лицензии |
-| `SHA256SUMS.txt` | Контрольная сумма SHA-256 для проверки загрузки |
+| `paro-tray.exe` | Ready-to-run app with an embedded icon, manifest and license. |
+| `SHA256SUMS.txt` | SHA-256 checksum for verifying the downloaded executable. |
 
-Перед запуском новой копии завершите предыдущую через **Exit**. В одном сеансе Windows одновременно работает один экземпляр.
+Only one instance of Paro Tray can run per Windows session. Select **Exit** in the tray menu before launching another copy.
 
-## Разработка
+## Development
 
-Откройте решение в Visual Studio или используйте команды из корня проекта. Если SDK установлен только для текущего пользователя и команда `dotnet --list-sdks` ничего не выводит, добавьте его каталог в PATH текущего окна PowerShell.
+Open the solution in Visual Studio or run the commands below from the repository root. If you installed the SDK under your user account and `dotnet --list-sdks` shows no SDKs, add the installation directory to `PATH` for the current PowerShell session.
 
 ```powershell
 $env:Path = "$HOME\.dotnet;$env:Path"
 ```
 
-Сборка, тесты и проверка форматирования запускаются отдельно.
+You can run the build, tests and formatting check separately.
 
 ```powershell
 dotnet build ParoTray.sln -c Release
@@ -38,27 +38,34 @@ dotnet tool restore
 dotnet csharpier check src tests
 ```
 
-Для применения форматирования выполните `dotnet csharpier format src tests`. Версия CSharpier закреплена в [манифесте инструментов](../.config/dotnet-tools.json).
+To apply the formatting, run `dotnet csharpier format src tests`. The [tool manifest](../.config/dotnet-tools.json) pins the CSharpier version.
 
-Обычные тесты работают без мыши. Запись настроек проверяется в памяти с помощью [SimulatedMouse](../tests/ParoTray.Tests/SimulatedMouse.cs). Тесты меню проверяют несколько масштабов интерфейса. Если экран слишком мал для конкретного масштаба, этот случай пропускается.
+## Testing
 
-Два интерактивных теста запускаются по имени. Первый показывает карточку, меню и редактор DPI на рабочем столе. Второй требует подключённой и активной мыши, читает заряд и настройки без их изменения.
+The default test suite runs without a mouse. It uses [SimulatedMouse](../tests/ParoTray.Tests/SimulatedMouse.cs) to test settings changes in memory. Menu tests cover several display scales and skip a scale if the menu cannot fit on the screen.
+
+Two interactive tests run only when you select them by name. The first opens the hover card, menu and DPI editor on your desktop.
 
 ```powershell
 dotnet test -c Release --filter "FullyQualifiedName~MenuAndHoverCardTransitions"
+```
+
+The second requires a connected, awake LAMZU Paro Aurora. It reads the battery level and profile settings without changing them.
+
+```powershell
 dotnet test -c Release --filter "FullyQualifiedName~ReadsProfileAndBatteryFromConnectedMouse"
 ```
 
-## Следующий релиз
+## Publish a release
 
-1. Обновите `Version` в [Directory.Build.props](../Directory.Build.props), например до `1.0.1`. Пополните [CHANGELOG.md](../CHANGELOG.md).
-2. Запустите `.\build.cmd`, закоммитьте изменения и отправьте их в `main`. Дождитесь успешной [сборки GitHub Actions](https://github.com/sappheirous/paro-tray/actions/workflows/build.yml).
-3. Создайте тег для проверенного коммита. Для версии `1.0.1` команды будут такими.
+1. Set `Version` in [Directory.Build.props](../Directory.Build.props) to the new version, such as `1.0.1`. Update the changelog in [English](../CHANGELOG.md) and [Russian](CHANGELOG.ru.md).
+2. Run `.\build.cmd`, commit the changes and push to `main`. Wait for the [GitHub Actions build](https://github.com/sappheirous/paro-tray/actions/workflows/build.yml) to pass.
+3. Tag the commit that passed the checks and push the tag. This example uses version `1.0.1`.
 
    ```powershell
    git tag -a v1.0.1 -m "Paro Tray 1.0.1"
    git push origin v1.0.1
    ```
 
-4. [GitHub Actions](../.github/workflows/build.yml) соберёт приложение на Windows, проверит тесты и совпадение версии EXE с тегом. После проверки SHA-256 появится черновик с двумя файлами.
-5. Откройте [Releases](https://github.com/sappheirous/paro-tray/releases), проверьте файлы, дополните описание и нажмите **Publish release**. Архивы исходников GitHub прикрепляет автоматически.
+4. The [release workflow](../.github/workflows/build.yml) builds and tests the app on Windows and checks that the tag matches the executable version. After verifying the SHA-256 checksum, it creates a draft release with both files attached.
+5. Open [Releases](https://github.com/sappheirous/paro-tray/releases), review the files, edit the release notes and select **Publish release**. GitHub adds the source archives automatically.
