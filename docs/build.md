@@ -14,10 +14,8 @@ Run the build script from the repository root in PowerShell.
 
 The script finds the SDK on `PATH` or in `%USERPROFILE%\.dotnet`, builds [ParoTray.sln](../ParoTray.sln) in Release mode and runs the tests. If the tests pass, the script writes two files to `artifacts\`.
 
-| File | Purpose |
-| --- | --- |
-| `paro-tray.exe` | Ready-to-run app with an embedded icon, manifest and license. |
-| `SHA256SUMS.txt` | SHA-256 checksum for verifying the downloaded executable. |
+- `paro-tray.exe` contains the app, icon, manifest and license.
+- `SHA256SUMS.txt` contains the SHA-256 checksum for verifying the download.
 
 Only one instance of Paro Tray can run per Windows session. Select **Exit** in the tray menu before launching another copy.
 
@@ -47,13 +45,15 @@ The default test suite runs without a mouse. It uses [SimulatedMouse](../tests/P
 Two interactive tests run only when you select them by name. The first opens the hover card, menu and DPI editor on your desktop.
 
 ```powershell
-dotnet test -c Release --filter "FullyQualifiedName~MenuAndHoverCardTransitions"
+$test = "MenuAndHoverCardTransitions"
+dotnet test -c Release --filter "FullyQualifiedName~$test"
 ```
 
 The second requires a connected, awake LAMZU Paro Aurora. It reads the battery level and profile settings without changing them.
 
 ```powershell
-dotnet test -c Release --filter "FullyQualifiedName~ReadsProfileAndBatteryFromConnectedMouse"
+$test = "ReadsProfileAndBatteryFromConnectedMouse"
+dotnet test -c Release --filter "FullyQualifiedName~$test"
 ```
 
 ## Publish a release

@@ -14,10 +14,8 @@
 
 Скрипт находит SDK в `PATH` или в `%USERPROFILE%\.dotnet`, собирает [ParoTray.sln](../ParoTray.sln) в режиме Release и запускает тесты. После успешной проверки в `artifacts\` появятся два файла.
 
-| Файл | Назначение |
-| --- | --- |
-| `paro-tray.exe` | Готовое приложение с иконкой, манифестом и текстом лицензии |
-| `SHA256SUMS.txt` | Контрольная сумма SHA-256 для проверки загрузки |
+- `paro-tray.exe` содержит приложение, иконку, манифест и текст лицензии.
+- В `SHA256SUMS.txt` записана контрольная сумма SHA-256 для проверки загрузки.
 
 Перед запуском новой копии завершите предыдущую через **Exit**. В одном сеансе Windows одновременно работает один экземпляр.
 
@@ -47,13 +45,15 @@ dotnet csharpier check src tests
 Два интерактивных теста запускаются по имени. Первый показывает карточку, меню и редактор DPI на рабочем столе.
 
 ```powershell
-dotnet test -c Release --filter "FullyQualifiedName~MenuAndHoverCardTransitions"
+$test = "MenuAndHoverCardTransitions"
+dotnet test -c Release --filter "FullyQualifiedName~$test"
 ```
 
 Для второго теста подключите мышь LAMZU Paro Aurora и выведите её из спящего режима. Тест читает заряд и настройки профиля без их изменения.
 
 ```powershell
-dotnet test -c Release --filter "FullyQualifiedName~ReadsProfileAndBatteryFromConnectedMouse"
+$test = "ReadsProfileAndBatteryFromConnectedMouse"
+dotnet test -c Release --filter "FullyQualifiedName~$test"
 ```
 
 ## Следующий релиз

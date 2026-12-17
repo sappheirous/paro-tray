@@ -1,8 +1,8 @@
 # Paro Tray
 
-[Русский](docs/README.ru.md) · [Download the latest release](https://github.com/sappheirous/paro-tray/releases/latest) · [User guide](docs/usage.md) · [Changelog](CHANGELOG.md)
+[Русский](docs/README.ru.md) · [Download](https://github.com/sappheirous/paro-tray/releases/latest) · [User guide](docs/usage.md) · [Changelog](CHANGELOG.md)
 
-<img align="right" src="docs/images/menu.png" alt="Paro Tray settings for the active mouse profile" width="244">
+<img align="right" src="docs/images/menu.png" alt="Paro Tray settings for the active mouse profile" width="29%">
 
 **Paro Tray** shows the battery level of a **LAMZU Paro Aurora** mouse in the Windows notification area. Hover over the icon to see the active profile, DPI, performance mode and polling rate. Left-click or right-click to change settings.
 
@@ -33,11 +33,11 @@ See the [user guide](docs/usage.md) for details on menu options and icon colors.
 
 ## Compatibility
 
-| Connection | USB ID | Hardware verification |
-| --- | --- | --- |
-| Paro 8K Receiver | `37B0:000E` | Battery, profile switching, reading and writing settings |
-| USB data cable | `37B0:0007` | Detection and battery readings. Settings writes are untested |
-| 1K receiver | `37B0:000D` | Implemented but untested on hardware |
+| Connection and USB ID | Hardware verification |
+| --- | --- |
+| Paro 8K Receiver<br>`37B0:000E` | Battery, profile switching, reading and writing settings |
+| USB data cable<br>`37B0:0007` | Detection and battery readings. Settings writes are untested |
+| 1K receiver<br>`37B0:000D` | Implemented but untested on hardware |
 
 ## Build
 
