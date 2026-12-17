@@ -1,54 +1,56 @@
 # Paro Tray
 
-[English](docs/README.en.md) · [Скачать последнюю версию](https://github.com/sappheirous/paro-tray/releases/latest) · [Руководство](docs/usage.md)
+[Русский](docs/README.ru.md) · [Download the latest release](https://github.com/sappheirous/paro-tray/releases/latest)
 
-<img align="right" src="docs/images/menu.png" alt="Меню Paro Tray с настройками активного профиля" width="244">
+<img align="right" src="docs/images/menu.png" alt="Paro Tray settings for the active mouse profile" width="244">
 
-**Paro Tray** показывает заряд мыши **LAMZU Paro Aurora** в области уведомлений Windows. Наведите курсор на значок, чтобы увидеть активный профиль, DPI, режим и частоту опроса. Щелчок левой или правой кнопкой открывает меню настроек.
+**Paro Tray** shows the battery level of a **LAMZU Paro Aurora** mouse in the Windows notification area. Hover over the icon to see the active profile, DPI, performance mode and polling rate. Left-click or right-click to change settings.
 
-![Карточка заряда и параметров мыши](docs/images/hover.png)
+![Battery and profile details](docs/images/hover.png)
 
-### Быстрый старт
+### Getting started
 
-1. Скачайте `paro-tray.exe` из раздела [Releases](https://github.com/sappheirous/paro-tray/releases/latest) и сохраните его в постоянной папке.
-2. Запустите файл. Нужна Windows 10 или 11 с .NET Framework 4.8 или новее. Установка и права администратора не требуются.
-3. Найдите батарейку рядом с часами. Если Windows скрыла значок, откройте меню **∧** и перетащите его на панель задач.
+1. Download `paro-tray.exe` from [Releases](https://github.com/sappheirous/paro-tray/releases/latest) and keep it in a permanent folder.
+2. Run the file on Windows 10 or 11 with .NET Framework 4.8 or later. No installer or administrator privileges are required.
+3. Look for the battery icon next to the clock. If Windows hides it, open **∧** and drag the icon onto the taskbar.
 
-**Show percentage** заменяет батарейку числом. **Start with Windows** включает автозапуск для текущего пользователя. Обе опции по умолчанию выключены.
+Enable **Show percentage** for a numeric indicator or **Start with Windows** to launch the app at sign-in. Both are off by default. Before moving or removing the executable, disable startup and select **Exit**.
 
 <br clear="right">
 
-## Настройки мыши
+## Mouse settings
 
-Приложение обращается к мыши напрямую по USB HID и работает без интернета. Вкладку LAMZU Aurora можно закрыть. Если понадобится веб-конфигуратор, нажмите на строку с зарядом.
+The app communicates directly with the mouse over USB HID. It works offline. Clicking the battery row opens [LAMZU Aurora](https://www.lamzu.net/#/project/items) in your browser.
 
-- Переключайтесь между тремя встроенными профилями.
-- Выбирайте ступень DPI или задавайте от 100 до 30 000 DPI с шагом 50. Если оси разделены, значения X и Y можно менять отдельно.
-- Настраивайте частоту опроса, режим работы, задержку кнопок, высоту отрыва и время перехода в сон.
-- Включайте и отключайте Motion Sync, Ripple Control и Angle Snap.
+- Switch between three onboard profiles and select a DPI stage.
+- Set the active stage to 100–30,000 DPI in steps of 50. Split axes can be adjusted independently.
+- Change the performance mode, polling rate, debounce time, lift-off distance and sleep timer.
+- Toggle Motion Sync, Ripple Control and Angle Snap.
 
-Изменения сохраняются в активном профиле мыши. Дождитесь, пока вместо многоточия появится подтверждённое значение. В [руководстве](docs/usage.md) описаны все пункты меню, цвета значка и способы восстановить связь.
+Settings are written to the active profile. Wait for the new value to replace the ellipsis before making another change. If the menu shows **No signal**, wake the mouse and reopen the menu. A dim icon shows the last known reading.
 
-## Совместимость
+See the [user guide (in Russian)](docs/usage.md) for details on menu options and icon colors.
 
-| Подключение | USB ID | Что проверено на устройстве |
+## Compatibility
+
+| Connection | USB ID | Hardware verification |
 | --- | --- | --- |
-| Paro 8K Receiver | `37B0:000E` | Заряд, смена профиля, чтение и запись настроек |
-| USB-кабель с передачей данных | `37B0:0007` | Обнаружение и чтение заряда. Запись настроек не проверена |
-| Приёмник 1K | `37B0:000D` | Поддержка предусмотрена в коде, на устройстве не проверена |
+| Paro 8K Receiver | `37B0:000E` | Battery, profile switching, reading and writing settings |
+| USB data cable | `37B0:0007` | Detection and battery readings. Settings writes are untested |
+| 1K receiver | `37B0:000D` | Implemented but untested on hardware |
 
-## Сборка
+## Build
 
-Для сборки на Windows нужен [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). При первом запуске потребуется доступ к NuGet. Из корня репозитория выполните в PowerShell
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on Windows. From the repository root, run
 
 ```powershell
 .\build.cmd
 ```
 
-Скрипт собирает решение в конфигурации Release, запускает тесты без мыши и кладёт `paro-tray.exe` и `SHA256SUMS.txt` в папку `artifacts`. Для запуска программы достаточно EXE.
+The script restores packages from NuGet, builds the .NET Framework 4.8 Windows Forms app, runs the offline NUnit tests and writes `paro-tray.exe` and `SHA256SUMS.txt` to `artifacts\`. Only the EXE is needed to run the app.
 
-Проект написан на C# и Windows Forms. Решение [ParoTray.sln](ParoTray.sln) содержит [приложение](src/ParoTray) и [тесты NUnit](tests/ParoTray.Tests). Команды для разработки и выпуска версий приведены в [инструкции по сборке](docs/build.md).
+The [solution](ParoTray.sln) includes the [app](src/ParoTray) and [NUnit tests](tests/ParoTray.Tests). For development and release instructions, see the [build guide (in Russian)](docs/build.md).
 
-## Лицензия
+## License
 
-[MIT](LICENSE). Paro Tray — независимый проект, не связанный с LAMZU.
+[MIT](LICENSE). Paro Tray is an independent project with no affiliation to LAMZU.
