@@ -13,6 +13,31 @@ namespace ParoTray.Tests;
 public sealed class TrayMenuTests
 {
     [Test]
+    public void LargeMenusFitOnShortDisplays()
+    {
+        using var menu = new TrayMenu(2);
+        var delays = (TrayMenu)menu.Debounce.DropDown;
+        foreach (var popup in new[] { menu, delays })
+        {
+            popup.Fit(720);
+            int height = popup.Padding.Vertical;
+            foreach (ToolStripItem item in popup.Items)
+            {
+                height += item.Height;
+                if (item is TrayMenu.Row)
+                {
+                    Assert.That(item.Height, Is.GreaterThanOrEqualTo(32));
+                }
+            }
+
+            Assert.That(height, Is.EqualTo(popup.Height));
+            Assert.That(height, Is.LessThanOrEqualTo(720));
+            popup.Fit(1080);
+            Assert.That(popup.Items[0].Height, Is.EqualTo(popup == menu ? 64 : 56));
+        }
+    }
+
+    [Test]
     public void DpiEditorValidatesLinkedAndSplitAxes()
     {
         foreach (bool split in new[] { false, true })
@@ -108,7 +133,7 @@ public sealed class TrayMenuTests
                 closures++;
             };
             Assert.That(popup.Width == (int)Math.Round(244 * scale));
-            Assert.That(popup.Header.Height == (int)Math.Round(32 * scale));
+            Assert.That(popup.Header.Height, Is.InRange((int)(16 * scale), (int)Math.Round(32 * scale)));
             Assert.That(popup.Header.Text == "No signal");
             popup.UpdateHeader(charging, charging, "USB");
             Assert.That(popup.Header.Text == "Charging");
@@ -252,10 +277,12 @@ public sealed class TrayMenuTests
             for (int i = 0; i < 16; i++)
             {
                 var option = (ToolStripMenuItem)delays.Items[i];
+                Assert.That(option.Checked, Is.EqualTo(i == 0));
+                Assert.That(option.Text, Is.EqualTo(i + " ms"));
                 Assert.That(
-                    option.Checked == (i == 0)
-                        && option.Text == i + " ms"
-                        && option.Bounds.Bottom <= delays.Height
+                    option.Bounds.Bottom,
+                    Is.LessThanOrEqualTo(delays.Height),
+                    $"Option {i}, scale {scale}, desktop {screen}, menu {delays.Bounds}"
                 );
             }
 

@@ -129,12 +129,35 @@ internal sealed partial class TrayMenu : ContextMenuStrip
         Fit();
     }
 
-    private void Fit()
+    private void Fit() => Fit(Screen.FromPoint(Cursor.Position).WorkingArea.Height);
+
+    internal void Fit(int availableHeight)
     {
-        int height = Padding.Vertical;
+        // WinForms caps the popup height to the desktop before laying out its items.
+        // On short displays, reduce row padding so the last commands stay reachable.
+        int fixedHeight = Padding.Vertical;
+        int rows = 0;
         foreach (ToolStripItem item in Items)
         {
-            height += item.Height;
+            if (item is Row)
+            {
+                rows++;
+            }
+            else
+            {
+                fixedHeight += item.Height;
+            }
+        }
+
+        int limit = Math.Max(1, (availableHeight - fixedHeight - Px(4)) / Math.Max(1, rows));
+        int height = fixedHeight;
+        foreach (ToolStripItem item in Items)
+        {
+            if (item is Row row)
+            {
+                row.Height = Math.Min(row.PreferredHeight, limit);
+                height += row.Height;
+            }
         }
 
         Size = new Size(width, height);
@@ -216,11 +239,7 @@ internal sealed partial class TrayMenu : ContextMenuStrip
         foreach (int value in values)
         {
             string title = ValueLabel(key, value, false);
-            Row choice = new(choices, title, "") { Tag = value };
-            if (key == Setting.Debounce)
-            {
-                choice.Height = Px(28);
-            }
+            Row choice = new(choices, title, "", key == Setting.Debounce ? 28 : 32) { Tag = value };
 
             choice.Click += delegate
             {
@@ -439,15 +458,17 @@ internal sealed partial class TrayMenu : ContextMenuStrip
     internal sealed class Row : ToolStripMenuItem
     {
         internal readonly string Glyph;
+        internal readonly int PreferredHeight;
         internal string Value = "";
 
-        internal Row(TrayMenu menu, string text, string glyph)
+        internal Row(TrayMenu menu, string text, string glyph, int height = 32)
             : base(text)
         {
             Glyph = glyph;
+            PreferredHeight = menu.Px(height);
             AutoSize = false;
             Margin = Padding.Empty;
-            Size = new Size(menu.width, menu.Px(32));
+            Size = new Size(menu.width, PreferredHeight);
         }
     }
 
